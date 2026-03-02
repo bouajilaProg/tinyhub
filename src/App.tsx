@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Send, Download, Settings, Sun, Moon } from 'lucide-react';
 import { useConnection } from './hooks/useConnection';
 import { useTransfers } from './hooks/useTransfers';
+import SetupScreen from './components/SetupScreen';
 import SendPage from './pages/SendPage';
 import ReceivePage from './pages/ReceivePage';
 type Tab = 'send' | 'receive';
