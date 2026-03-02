@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Send, Download, Settings, Sun, Moon } from 'lucide-react';
+import { useConnection } from './hooks/useConnection';
+import { useTransfers } from './hooks/useTransfers';
 import SendPage from './pages/SendPage';
 import ReceivePage from './pages/ReceivePage';
 type Tab = 'send' | 'receive';
@@ -18,6 +20,24 @@ function useTheme() {
 }
 
 function App() {
+  const {
+    peers,
+    deviceName,
+    wsUrl,
+    connect,
+    disconnect,
+  } = useConnection();
+
+  const {
+    outgoing,
+    incoming,
+    incomingProgress,
+    sendFiles,
+    acceptTransfer,
+    rejectTransfer,
+    clearCompleted,
+  } = useTransfers();
+  const [activeTab, setActiveTab] = useState<Tab>('send');
   const { dark, toggle: toggleTheme } = useTheme();
   if (!deviceName) {
     return (
